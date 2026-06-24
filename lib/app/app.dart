@@ -34,9 +34,8 @@ class _SudokuAppState extends ConsumerState<SudokuApp> {
       themeMode: controller.materialThemeMode,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
-      home: controller.isBootstrapped
-          ? const SplashGate()
-          : const _BootScreen(),
+      home:
+          controller.isBootstrapped ? const SplashGate() : const _BootScreen(),
     );
   }
 

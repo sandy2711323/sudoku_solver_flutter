@@ -224,7 +224,8 @@ class _RecentPuzzles extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('Recent puzzles', style: Theme.of(context).textTheme.titleLarge),
+            Text('Recent puzzles',
+                style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             if (items.isEmpty)
               const Padding(
@@ -371,7 +372,8 @@ class _PuzzleEntryScreenState extends ConsumerState<PuzzleEntryScreen> {
               if (action == 'reset') _confirmReset(context, controller);
             },
             itemBuilder: (_) => const <PopupMenuEntry<String>>[
-              PopupMenuItem<String>(value: 'reset', child: Text('Reset puzzle')),
+              PopupMenuItem<String>(
+                  value: 'reset', child: Text('Reset puzzle')),
               PopupMenuItem<String>(value: 'clear', child: Text('Clear board')),
             ],
           ),
@@ -445,12 +447,14 @@ class _PuzzleEntryScreenState extends ConsumerState<PuzzleEntryScreen> {
     if (key == LogicalKeyboardKey.arrowDown) controller.moveSelection(1, 0);
     if (key == LogicalKeyboardKey.arrowLeft) controller.moveSelection(0, -1);
     if (key == LogicalKeyboardKey.arrowRight) controller.moveSelection(0, 1);
-    if (key == LogicalKeyboardKey.backspace || key == LogicalKeyboardKey.delete) {
+    if (key == LogicalKeyboardKey.backspace ||
+        key == LogicalKeyboardKey.delete) {
       controller.clearSelected();
     }
     final String label = key.keyLabel;
     final int? number = int.tryParse(label);
-    if (number != null && number >= 1 && number <= 9) controller.enterValue(number);
+    if (number != null && number >= 1 && number <= 9)
+      controller.enterValue(number);
   }
 }
 
@@ -509,7 +513,8 @@ class _PuzzleControls extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: <Widget>[
-            Text('Enter a number', style: Theme.of(context).textTheme.titleMedium),
+            Text('Enter a number',
+                style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
             GridView.count(
               shrinkWrap: true,
@@ -598,8 +603,7 @@ class SudokuGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
-    final int selectedValue =
-        selectedIndex != null ? board[selectedIndex!] : 0;
+    final int selectedValue = selectedIndex != null ? board[selectedIndex!] : 0;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: scheme.onSurface, width: 2),
@@ -615,22 +619,28 @@ class SudokuGrid extends StatelessWidget {
           final int row = index ~/ 9;
           final int col = index % 9;
           final bool selected = index == selectedIndex;
-          final bool sameRow = selectedIndex != null && row == selectedIndex! ~/ 9;
-          final bool sameColumn = selectedIndex != null && col == selectedIndex! % 9;
+          final bool sameRow =
+              selectedIndex != null && row == selectedIndex! ~/ 9;
+          final bool sameColumn =
+              selectedIndex != null && col == selectedIndex! % 9;
           final bool sameBox = selectedIndex != null &&
               row ~/ 3 == (selectedIndex! ~/ 9) ~/ 3 &&
               col ~/ 3 == (selectedIndex! % 9) ~/ 3;
-          final bool matching = showMatches && selectedValue != 0 && board[index] == selectedValue;
+          final bool matching = showMatches &&
+              selectedValue != 0 &&
+              board[index] == selectedValue;
           final bool conflict = conflicts.contains(index);
           final bool highlighted = index == highlightedIndex;
           Color background = scheme.surface;
-          if (sameRow || sameColumn || sameBox) background = scheme.primary.withOpacity(0.08);
+          if (sameRow || sameColumn || sameBox)
+            background = scheme.primary.withOpacity(0.08);
           if (matching) background = scheme.secondaryContainer;
           if (conflict) background = scheme.errorContainer;
           if (highlighted) background = scheme.tertiaryContainer;
           if (selected) background = scheme.primaryContainer;
 
-          final BorderSide thin = BorderSide(color: scheme.outlineVariant, width: 0.5);
+          final BorderSide thin =
+              BorderSide(color: scheme.outlineVariant, width: 0.5);
           return Semantics(
             button: true,
             label:
@@ -641,17 +651,29 @@ class SudokuGrid extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: background,
                   border: Border(
-                    top: row % 3 == 0 ? BorderSide(color: scheme.onSurface, width: row == 0 ? 0 : 1.7) : thin,
-                    left: col % 3 == 0 ? BorderSide(color: scheme.onSurface, width: col == 0 ? 0 : 1.7) : thin,
-                    right: col == 8 ? BorderSide(color: scheme.onSurface, width: 0) : BorderSide.none,
-                    bottom: row == 8 ? BorderSide(color: scheme.onSurface, width: 0) : BorderSide.none,
+                    top: row % 3 == 0
+                        ? BorderSide(
+                            color: scheme.onSurface, width: row == 0 ? 0 : 1.7)
+                        : thin,
+                    left: col % 3 == 0
+                        ? BorderSide(
+                            color: scheme.onSurface, width: col == 0 ? 0 : 1.7)
+                        : thin,
+                    right: col == 8
+                        ? BorderSide(color: scheme.onSurface, width: 0)
+                        : BorderSide.none,
+                    bottom: row == 8
+                        ? BorderSide(color: scheme.onSurface, width: 0)
+                        : BorderSide.none,
                   ),
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   board[index] == 0 ? '' : '${board[index]}',
                   style: TextStyle(
-                    fontWeight: original[index] != 0 ? FontWeight.w800 : FontWeight.w500,
+                    fontWeight: original[index] != 0
+                        ? FontWeight.w800
+                        : FontWeight.w500,
                     fontSize: 20,
                     color: conflict
                         ? scheme.onErrorContainer
@@ -677,11 +699,14 @@ class SolutionScreen extends ConsumerWidget {
     final AppController controller = ref.watch(appControllerProvider);
     final SolveResult? result = controller.lastSolveResult;
     if (result == null || result.solution == null) {
-      return const Scaffold(body: Center(child: Text('No solution available.')));
+      return const Scaffold(
+          body: Center(child: Text('No solution available.')));
     }
     final int stepCount = result.steps.length;
-    final int visibleStep = stepCount == 0 ? 0 : controller.explanationStep.clamp(0, stepCount - 1);
-    final SolutionStep? step = stepCount == 0 ? null : result.steps[visibleStep];
+    final int visibleStep =
+        stepCount == 0 ? 0 : controller.explanationStep.clamp(0, stepCount - 1);
+    final SolutionStep? step =
+        stepCount == 0 ? null : result.steps[visibleStep];
 
     return Scaffold(
       appBar: AppBar(
@@ -703,9 +728,8 @@ class SolutionScreen extends ConsumerWidget {
                 builder: (BuildContext context, BoxConstraints constraints) {
                   // The solution screen must also work in short desktop browser
                   // windows. Keep the 9×9 board inside a reliable visual cap.
-                  final double boardSize = constraints.maxWidth
-                      .clamp(280.0, 540.0)
-                      .toDouble();
+                  final double boardSize =
+                      constraints.maxWidth.clamp(280.0, 540.0).toDouble();
                   return Align(
                     alignment: Alignment.topCenter,
                     child: SizedBox(
@@ -768,7 +792,8 @@ class SolutionScreen extends ConsumerWidget {
                       const SizedBox(height: 8),
                       Text(
                         'This is a search fallback, not a human-style logical deduction.',
-                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.error),
                       ),
                     ],
                     const SizedBox(height: 18),
@@ -777,7 +802,8 @@ class SolutionScreen extends ConsumerWidget {
                         Expanded(
                           child: OutlinedButton(
                             onPressed: visibleStep > 0
-                                ? () => controller.setExplanationStep(visibleStep - 1)
+                                ? () => controller
+                                    .setExplanationStep(visibleStep - 1)
                                 : null,
                             child: const Text('Previous'),
                           ),
@@ -786,7 +812,8 @@ class SolutionScreen extends ConsumerWidget {
                         Expanded(
                           child: FilledButton(
                             onPressed: visibleStep < stepCount - 1
-                                ? () => controller.setExplanationStep(visibleStep + 1)
+                                ? () => controller
+                                    .setExplanationStep(visibleStep + 1)
                                 : null,
                             child: const Text('Next'),
                           ),
@@ -884,8 +911,10 @@ class SavedPuzzlesScreen extends ConsumerWidget {
                         }
                       },
                       itemBuilder: (_) => const <PopupMenuEntry<String>>[
-                        PopupMenuItem<String>(value: 'open', child: Text('Open')),
-                        PopupMenuItem<String>(value: 'delete', child: Text('Delete')),
+                        PopupMenuItem<String>(
+                            value: 'open', child: Text('Open')),
+                        PopupMenuItem<String>(
+                            value: 'delete', child: Text('Delete')),
                       ],
                     ),
                   ),
@@ -918,9 +947,11 @@ class SettingsScreen extends ConsumerWidget {
                   if (value != null) controller.setTheme(value);
                 },
                 items: ThemePreference.values
-                    .map((ThemePreference theme) => DropdownMenuItem<ThemePreference>(
+                    .map((ThemePreference theme) =>
+                        DropdownMenuItem<ThemePreference>(
                           value: theme,
-                          child: Text(theme.name[0].toUpperCase() + theme.name.substring(1)),
+                          child: Text(theme.name[0].toUpperCase() +
+                              theme.name.substring(1)),
                         ))
                     .toList(),
               ),
@@ -950,7 +981,8 @@ class SettingsScreen extends ConsumerWidget {
             child: ListTile(
               leading: Icon(Icons.accessibility_new),
               title: Text('Keyboard and screen reader support'),
-              subtitle: Text('Arrow keys, semantic cell labels, visible focus and color-independent errors are enabled.'),
+              subtitle: Text(
+                  'Arrow keys, semantic cell labels, visible focus and color-independent errors are enabled.'),
             ),
           ),
           const SizedBox(height: 16),
@@ -975,7 +1007,8 @@ class StatisticsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppController controller = ref.watch(appControllerProvider);
-    final int solved = controller.savedPuzzles.where((SudokuPuzzle p) => p.isSolved).length;
+    final int solved =
+        controller.savedPuzzles.where((SudokuPuzzle p) => p.isSolved).length;
     return Scaffold(
       appBar: AppBar(title: const Text('Statistics')),
       bottomNavigationBar: const AppBottomNav(currentIndex: 2),
@@ -986,7 +1019,9 @@ class StatisticsScreen extends ConsumerWidget {
           crossAxisSpacing: 14,
           mainAxisSpacing: 14,
           children: <Widget>[
-            _StatCard(label: 'Saved puzzles', value: '${controller.savedPuzzles.length}'),
+            _StatCard(
+                label: 'Saved puzzles',
+                value: '${controller.savedPuzzles.length}'),
             _StatCard(label: 'Solved', value: '$solved'),
             const _StatCard(label: 'Best time', value: '—'),
             const _StatCard(label: 'Accuracy', value: '—'),
@@ -1021,9 +1056,12 @@ class AchievementsScreen extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: const <Widget>[
-            _PlaceholderTile('First Solve', 'Solve your first puzzle.', Icons.check_circle_outline),
-            _PlaceholderTile('Speed Solver', 'Solve a puzzle under two minutes.', Icons.timer_outlined),
-            _PlaceholderTile('Perfect Solve', 'Solve without conflicts.', Icons.workspace_premium_outlined),
+            _PlaceholderTile('First Solve', 'Solve your first puzzle.',
+                Icons.check_circle_outline),
+            _PlaceholderTile('Speed Solver',
+                'Solve a puzzle under two minutes.', Icons.timer_outlined),
+            _PlaceholderTile('Perfect Solve', 'Solve without conflicts.',
+                Icons.workspace_premium_outlined),
           ],
         ),
       );
@@ -1071,10 +1109,18 @@ class AboutScreen extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: const <Widget>[
-            ListTile(leading: Icon(Icons.grid_4x4), title: Text('Sudoku Solver'), subtitle: Text('Version 1.0.0')),
+            ListTile(
+                leading: Icon(Icons.grid_4x4),
+                title: Text('Sudoku Solver'),
+                subtitle: Text('Version 1.0.0')),
             Divider(),
-            ListTile(title: Text('Privacy'), subtitle: Text('Puzzles are stored locally. No account is required.')),
-            ListTile(title: Text('Open source licenses'), trailing: Icon(Icons.chevron_right)),
+            ListTile(
+                title: Text('Privacy'),
+                subtitle: Text(
+                    'Puzzles are stored locally. No account is required.')),
+            ListTile(
+                title: Text('Open source licenses'),
+                trailing: Icon(Icons.chevron_right)),
           ],
         ),
       );
@@ -1126,10 +1172,22 @@ class AppBottomNav extends StatelessWidget {
         );
       },
       destinations: const <NavigationDestination>[
-        NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-        NavigationDestination(icon: Icon(Icons.bookmark_outline), selectedIcon: Icon(Icons.bookmark), label: 'Saved'),
-        NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart), label: 'Stats'),
-        NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+        NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home'),
+        NavigationDestination(
+            icon: Icon(Icons.bookmark_outline),
+            selectedIcon: Icon(Icons.bookmark),
+            label: 'Saved'),
+        NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined),
+            selectedIcon: Icon(Icons.bar_chart),
+            label: 'Stats'),
+        NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile'),
       ],
     );
   }
@@ -1139,7 +1197,8 @@ void _push(BuildContext context, Widget screen) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
 }
 
-Future<void> _showPasteDialog(BuildContext context, AppController controller) async {
+Future<void> _showPasteDialog(
+    BuildContext context, AppController controller) async {
   final TextEditingController input = TextEditingController();
   final bool? accepted = await showDialog<bool>(
     context: context,
@@ -1154,8 +1213,12 @@ Future<void> _showPasteDialog(BuildContext context, AppController controller) as
         ),
       ),
       actions: <Widget>[
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Load')),
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel')),
+        FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Load')),
       ],
     ),
   );
@@ -1166,13 +1229,16 @@ Future<void> _showPasteDialog(BuildContext context, AppController controller) as
       _push(context, const PuzzleEntryScreen());
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please provide exactly 81 digits, 0, or . characters.')),
+        const SnackBar(
+            content:
+                Text('Please provide exactly 81 digits, 0, or . characters.')),
       );
     }
   }
 }
 
-Future<void> _showSaveDialog(BuildContext context, AppController controller) async {
+Future<void> _showSaveDialog(
+    BuildContext context, AppController controller) async {
   final TextEditingController input = TextEditingController(text: 'My Sudoku');
   final bool? save = await showDialog<bool>(
     context: context,
@@ -1184,8 +1250,12 @@ Future<void> _showSaveDialog(BuildContext context, AppController controller) asy
         decoration: const InputDecoration(labelText: 'Puzzle name'),
       ),
       actions: <Widget>[
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Save')),
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel')),
+        FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Save')),
       ],
     ),
   );
@@ -1198,16 +1268,20 @@ Future<void> _showSaveDialog(BuildContext context, AppController controller) asy
   }
 }
 
-Future<void> _confirmClear(BuildContext context, AppController controller) async {
+Future<void> _confirmClear(
+    BuildContext context, AppController controller) async {
   final bool? clear = await showDialog<bool>(
     context: context,
     builder: (BuildContext context) => AlertDialog(
       title: const Text('Clear Puzzle'),
       content: const Text('This removes all values from the board. Continue?'),
       actions: <Widget>[
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel')),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+          style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error),
           onPressed: () => Navigator.pop(context, true),
           child: const Text('Clear'),
         ),
@@ -1217,15 +1291,20 @@ Future<void> _confirmClear(BuildContext context, AppController controller) async
   if (clear == true) controller.clearBoard();
 }
 
-Future<void> _confirmReset(BuildContext context, AppController controller) async {
+Future<void> _confirmReset(
+    BuildContext context, AppController controller) async {
   final bool? reset = await showDialog<bool>(
     context: context,
     builder: (BuildContext context) => AlertDialog(
       title: const Text('Reset Puzzle'),
       content: const Text('Reset all changes to the original puzzle?'),
       actions: <Widget>[
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reset')),
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel')),
+        FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Reset')),
       ],
     ),
   );

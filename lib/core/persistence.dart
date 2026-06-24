@@ -32,7 +32,8 @@ class PuzzleRepository {
 
   Future<ThemePreference> loadTheme() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String raw = prefs.getString(_themeKey) ?? ThemePreference.system.name;
+    final String raw =
+        prefs.getString(_themeKey) ?? ThemePreference.system.name;
     return ThemePreference.values.firstWhere(
       (ThemePreference value) => value.name == raw,
       orElse: () => ThemePreference.system,

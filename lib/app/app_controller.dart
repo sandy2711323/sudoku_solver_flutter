@@ -113,7 +113,8 @@ class AppController extends ChangeNotifier {
   }
 
   bool loadPastedPuzzle(String raw) {
-    final String numbers = raw.replaceAll(RegExp(r'[^0-9.]'), '').replaceAll('.', '0');
+    final String numbers =
+        raw.replaceAll(RegExp(r'[^0-9.]'), '').replaceAll('.', '0');
     if (numbers.length != 81) return false;
     final List<int> parsed = numbers.split('').map(int.parse).toList();
     original = List<int>.from(parsed);
@@ -139,7 +140,8 @@ class AppController extends ChangeNotifier {
   }
 
   void setExplanationStep(int value) {
-    explanationStep = value.clamp(0, max(0, (lastSolveResult?.steps.length ?? 1) - 1));
+    explanationStep =
+        value.clamp(0, max(0, (lastSolveResult?.steps.length ?? 1) - 1));
     notifyListeners();
   }
 
@@ -163,7 +165,8 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> deletePuzzle(String id) async {
-    savedPuzzles = savedPuzzles.where((SudokuPuzzle item) => item.id != id).toList();
+    savedPuzzles =
+        savedPuzzles.where((SudokuPuzzle item) => item.id != id).toList();
     await _repository.savePuzzles(savedPuzzles);
     notifyListeners();
   }

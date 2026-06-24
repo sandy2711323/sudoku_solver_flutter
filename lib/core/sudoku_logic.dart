@@ -34,7 +34,8 @@ class SudokuValidator {
       inspect(List<int>.generate(size, (int col) => row * size + col), 'row');
     }
     for (int col = 0; col < size; col++) {
-      inspect(List<int>.generate(size, (int row) => row * size + col), 'column');
+      inspect(
+          List<int>.generate(size, (int row) => row * size + col), 'column');
     }
     for (int boxRow = 0; boxRow < 3; boxRow++) {
       for (int boxCol = 0; boxCol < 3; boxCol++) {
@@ -164,7 +165,8 @@ class SudokuSolver {
     );
   }
 
-  void _search(List<int> board, List<List<int>> solutions, {required int limit}) {
+  void _search(List<int> board, List<List<int>> solutions,
+      {required int limit}) {
     if (solutions.length >= limit) return;
     int bestIndex = -1;
     Set<int>? bestOptions;
