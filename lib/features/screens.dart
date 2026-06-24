@@ -387,7 +387,9 @@ class _PuzzleEntryScreenState extends ConsumerState<PuzzleEntryScreen> {
         focusNode: _focusNode,
         autofocus: true,
         onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is! KeyDownEvent) return KeyEventResult.ignored;
+          if (event is! KeyDownEvent) {
+            return KeyEventResult.ignored;
+          }
           _handleKey(event, controller);
           return KeyEventResult.handled;
         },
@@ -447,18 +449,27 @@ class _PuzzleEntryScreenState extends ConsumerState<PuzzleEntryScreen> {
 
   void _handleKey(KeyDownEvent event, AppController controller) {
     final LogicalKeyboardKey key = event.logicalKey;
-    if (key == LogicalKeyboardKey.arrowUp) controller.moveSelection(-1, 0);
-    if (key == LogicalKeyboardKey.arrowDown) controller.moveSelection(1, 0);
-    if (key == LogicalKeyboardKey.arrowLeft) controller.moveSelection(0, -1);
-    if (key == LogicalKeyboardKey.arrowRight) controller.moveSelection(0, 1);
+    if (key == LogicalKeyboardKey.arrowUp) {
+      controller.moveSelection(-1, 0);
+    }
+    if (key == LogicalKeyboardKey.arrowDown) {
+      controller.moveSelection(1, 0);
+    }
+    if (key == LogicalKeyboardKey.arrowLeft) {
+      controller.moveSelection(0, -1);
+    }
+    if (key == LogicalKeyboardKey.arrowRight) {
+      controller.moveSelection(0, 1);
+    }
     if (key == LogicalKeyboardKey.backspace ||
         key == LogicalKeyboardKey.delete) {
       controller.clearSelected();
     }
     final String label = key.keyLabel;
     final int? number = int.tryParse(label);
-    if (number != null && number >= 1 && number <= 9)
+    if (number != null && number >= 1 && number <= 9) {
       controller.enterValue(number);
+    }
   }
 }
 
@@ -636,12 +647,21 @@ class SudokuGrid extends StatelessWidget {
           final bool conflict = conflicts.contains(index);
           final bool highlighted = index == highlightedIndex;
           Color background = scheme.surface;
-          if (sameRow || sameColumn || sameBox)
+          if (sameRow || sameColumn || sameBox) {
             background = scheme.primary.withValues(alpha: 0.08);
-          if (matching) background = scheme.secondaryContainer;
-          if (conflict) background = scheme.errorContainer;
-          if (highlighted) background = scheme.tertiaryContainer;
-          if (selected) background = scheme.primaryContainer;
+          }
+          if (matching) {
+            background = scheme.secondaryContainer;
+          }
+          if (conflict) {
+            background = scheme.errorContainer;
+          }
+          if (highlighted) {
+            background = scheme.tertiaryContainer;
+          }
+          if (selected) {
+            background = scheme.primaryContainer;
+          }
 
           final BorderSide thin =
               BorderSide(color: scheme.outlineVariant, width: 0.5);
@@ -948,7 +968,9 @@ class SettingsScreen extends ConsumerWidget {
                 value: controller.themePreference,
                 underline: const SizedBox.shrink(),
                 onChanged: (ThemePreference? value) {
-                  if (value != null) controller.setTheme(value);
+                  if (value != null) {
+                    controller.setTheme(value);
+                  }
                 },
                 items: ThemePreference.values
                     .map((ThemePreference theme) =>
@@ -1163,7 +1185,9 @@ class AppBottomNav extends StatelessWidget {
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: (int index) {
-        if (index == currentIndex) return;
+        if (index == currentIndex) {
+          return;
+        }
         final Widget screen = switch (index) {
           0 => const HomeScreen(),
           1 => const SavedPuzzlesScreen(),
@@ -1228,7 +1252,9 @@ Future<void> _showPasteDialog(
   );
   if (accepted == true) {
     final bool loaded = controller.loadPastedPuzzle(input.text);
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      return;
+    }
     if (loaded) {
       _push(context, const PuzzleEntryScreen());
     } else {
@@ -1265,7 +1291,9 @@ Future<void> _showSaveDialog(
   );
   if (save == true) {
     await controller.saveCurrentPuzzle(name: input.text);
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Puzzle saved locally.')),
     );
@@ -1292,7 +1320,9 @@ Future<void> _confirmClear(
       ],
     ),
   );
-  if (clear == true) controller.clearBoard();
+  if (clear == true) {
+    controller.clearBoard();
+  }
 }
 
 Future<void> _confirmReset(
@@ -1312,7 +1342,9 @@ Future<void> _confirmReset(
       ],
     ),
   );
-  if (reset == true) controller.resetPuzzle();
+  if (reset == true) {
+    controller.resetPuzzle();
+  }
 }
 
 Future<void> _solve(BuildContext context, AppController controller) async {
@@ -1335,7 +1367,9 @@ Future<void> _solve(BuildContext context, AppController controller) async {
   );
   await Future<void>.delayed(const Duration(milliseconds: 220));
   final SolveResult result = controller.solve();
-  if (!context.mounted) return;
+  if (!context.mounted) {
+    return;
+  }
   Navigator.of(context).pop();
   if (result.solution == null) {
     ScaffoldMessenger.of(context).showSnackBar(
