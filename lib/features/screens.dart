@@ -368,8 +368,12 @@ class _PuzzleEntryScreenState extends ConsumerState<PuzzleEntryScreen> {
           ),
           PopupMenuButton<String>(
             onSelected: (String action) {
-              if (action == 'clear') _confirmClear(context, controller);
-              if (action == 'reset') _confirmReset(context, controller);
+              if (action == 'clear') {
+                _confirmClear(context, controller);
+              }
+              if (action == 'reset') {
+                _confirmReset(context, controller);
+              }
             },
             itemBuilder: (_) => const <PopupMenuEntry<String>>[
               PopupMenuItem<String>(
@@ -633,7 +637,7 @@ class SudokuGrid extends StatelessWidget {
           final bool highlighted = index == highlightedIndex;
           Color background = scheme.surface;
           if (sameRow || sameColumn || sameBox)
-            background = scheme.primary.withOpacity(0.08);
+            background = scheme.primary.withValues(alpha: 0.08);
           if (matching) background = scheme.secondaryContainer;
           if (conflict) background = scheme.errorContainer;
           if (highlighted) background = scheme.tertiaryContainer;
